@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "outline-variant": "#c3c7cd",
+          "surface-container-lowest": "#ffffff",
+          "primary-container": "#c1dbf5",
+          "on-tertiary": "#ffffff",
+          "on-error-container": "#93000a",
+          "inverse-on-surface": "#f1f0f4",
+          "on-secondary-fixed": "#0f1c2a",
+          "on-surface-variant": "#43474c",
+          "surface": "#f9f9fc",
+          "on-primary-fixed": "#001d31",
+          "secondary": "#535f70",
+          "background": "#f9f9fc",
+          "error-container": "#ffdad6",
+          "on-secondary-container": "#576474",
+          "on-tertiary-fixed-variant": "#624006",
+          "secondary-fixed": "#d6e4f7",
+          "inverse-surface": "#2f3033",
+          "on-secondary-fixed-variant": "#3b4857",
+          "surface-container": "#eeedf1",
+          "tertiary-fixed-dim": "#f0be7b",
+          "surface-container-highest": "#e2e2e5",
+          "error": "#ba1a1a",
+          "on-primary": "#ffffff",
+          "primary-fixed": "#cce5ff",
+          "outline": "#73777d",
+          "tertiary-container": "#ffd093",
+          "on-background": "#1a1c1e",
+          "secondary-container": "#d3e1f4",
+          "inverse-primary": "#b0c9e3",
+          "on-primary-fixed-variant": "#30495e",
+          "tertiary-fixed": "#ffddb4",
+          "on-error": "#ffffff",
+          "on-surface": "#1a1c1e",
+          "surface-variant": "#e2e2e5",
+          "surface-tint": "#486177",
+          "surface-container-high": "#e8e8eb",
+          "secondary-fixed-dim": "#bac8db",
+          "primary": "#486177",
+          "surface-bright": "#f9f9fc",
+          "on-primary-container": "#486076",
+          "on-secondary": "#ffffff",
+          "tertiary": "#7d571e",
+          "surface-container-low": "#f4f3f6",
+          "on-tertiary-fixed": "#291800",
+          "surface-dim": "#dadadd",
+          "primary-fixed-dim": "#b0c9e3",
+          "on-tertiary-container": "#7c561d"
+        },
+        borderRadius: {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        spacing: {
+          "gutter-sm": "0.75rem",
+          "space-sm": "0.5rem",
+          "margin-lg": "1.5rem",
+          "margin-sm": "0.75rem",
+          "gutter-lg": "1.5rem",
+          "space-xs": "0.25rem",
+          "space-lg": "1.5rem",
+          "margin": "1rem",
+          "space-xl": "2rem",
+          "gutter": "1rem",
+          "space-md": "1rem"
+        },
+        fontFamily: {
+          "body-sm": ["Plus Jakarta Sans"],
+          "headline-sm": ["Plus Jakarta Sans"],
+          "body-lg": ["Plus Jakarta Sans"],
+          "label-sm": ["Plus Jakarta Sans"],
+          "headline-lg-mobile": ["Plus Jakarta Sans"],
+          "headline-lg": ["Plus Jakarta Sans"],
+          "body-md": ["Plus Jakarta Sans"],
+          "label-lg": ["Plus Jakarta Sans"],
+          "label-md": ["Plus Jakarta Sans"],
+          "headline-md": ["Plus Jakarta Sans"],
+          "headline-xl": ["Plus Jakarta Sans"],
+          "headline-xl-mobile": ["Plus Jakarta Sans"]
+        },
+        fontSize: {
+          "body-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }],
+          "headline-sm": ["17px", { lineHeight: "22px", fontWeight: "600" }],
+          "body-lg": ["16px", { lineHeight: "24px", fontWeight: "500" }],
+          "label-sm": ["10px", { lineHeight: "12px", letterSpacing: "0.05em", fontWeight: "600" }],
+          "headline-lg-mobile": ["22px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "700" }],
+          "headline-lg": ["30px", { lineHeight: "38px", letterSpacing: "-0.02em", fontWeight: "700" }],
+          "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+          "label-lg": ["13px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "700" }],
+          "label-md": ["11px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "700" }],
+          "headline-md": ["20px", { lineHeight: "26px", letterSpacing: "-0.01em", fontWeight: "700" }],
+          "headline-xl": ["36px", { lineHeight: "44px", letterSpacing: "-0.03em", fontWeight: "800" }],
+          "headline-xl-mobile": ["28px", { lineHeight: "34px", letterSpacing: "-0.02em", fontWeight: "800" }]
+        }
+      }
+    }
+  };</script><style>
+    @layer base {
+      html, body { width: 100%; margin: 0; padding: 0; min-height: 100%; }
+      body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+      .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+    }
+    ::-webkit-scrollbar { display: none; }
+    body { min-height: max(884px, 100dvh); }
+    @keyframes toast-in {
+      from { transform: translateY(-16px) scale(0.96); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    @keyframes toast-out {
+      from { transform: translateY(0) scale(1); opacity: 1; }
+      to { transform: translateY(-12px) scale(0.96); opacity: 0; }
+    }
+    .animate-toast-enter { animation: toast-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-toast-leave { animation: toast-out 0.22s ease-in forwards; }
+    .checkbox-spring { transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease; }
+    .item-card { transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+    .item-card:active { transform: scale(0.992); }
+  </style></head><body class="bg-[#f9f9fc] font-body-md text-on-surface antialiased flex flex-col min-h-screen relative selection:bg-primary/10">
+<!-- Ultra Clean Minimal Header -->
+<header class="fixed top-0 w-full z-40 pt-safe bg-[#f9f9fc]/85 backdrop-blur-md border-b border-black/[0.04]">
+<div class="h-14 px-5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-xl bg-primary flex items-center justify-center text-white shadow-sm shadow-primary/20">
+<span class="material-symbols-outlined text-[19px]">checklist_rtl</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-[16px] text-on-surface font-bold tracking-tight">PackPulse</span>
+<div class="flex items-center gap-1.5 text-[11px] text-on-surface-variant/80 font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+<span>台北市 · 住宅電子圍欄</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button aria-label="通知" class="w-9 h-9 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-black/5 transition-all" onclick="showToast('所有裝備與定位狀態連線正常。')">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant border border-black/[0.04]">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Minimal Interactive Toast Overlay -->
+<div class="fixed top-16 left-0 right-0 z-50 flex justify-center px-5 pointer-events-none transition-all duration-300" id="toastContainer"></div>
+<main class="flex flex-col relative w-full pt-[76px] pb-28 px-5 max-w-md mx-auto min-h-screen gap-4">
+<!-- Airy Context Pill / Next Destination -->
+<div class="bg-surface-container-lowest border border-black/[0.04] rounded-2xl p-4 shadow-[0_2px_12px_rgba(0,0,0,0.02)] flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary/70"></span>
+<span class="font-label-md text-on-surface-variant text-[12px] font-semibold tracking-wide uppercase">下一站行程</span>
+</div>
+<div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 text-[11px] font-semibold">
+<span class="material-symbols-outlined text-[12px]">schedule</span>
+<span>出發倒數 15 分</span>
+</div>
+</div>
+<div class="flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary shrink-0" id="destinationIconWrapper">
+<span class="material-symbols-outlined text-[22px]" id="destinationIcon">school</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-[16px] text-on-surface font-bold truncate" id="destinationTitle">國立大學 · 上午 09:00 微積分</span>
+<div class="flex items-center gap-2 text-[12px] text-on-surface-variant/80 mt-0.5">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-amber-600">wb_sunny</span>
+              台北 24°C 晴
+            </span>
+<span>·</span>
+<span>步出大門自動檢查</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant/40 shrink-0">chevron_right</span>
+</div>
+</div>
+<!-- Refined Minimal Progress Dashboard -->
+<div class="bg-surface-container-lowest border border-black/[0.04] rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.02)] flex items-center justify-between gap-4" id="progressHeroCard">
+<div class="flex flex-col gap-1 flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-xs font-semibold tracking-wider text-on-surface-variant/70 uppercase">今日備齊度</span>
+</div>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="font-headline-xl text-[34px] font-extrabold text-on-surface tracking-tight" id="checkedCountDisplay">4</span>
+<span class="text-[17px] font-semibold text-on-surface-variant/50" id="totalCountDisplay">/ 6 件</span>
+</div>
+<span class="text-[13px] text-on-surface-variant font-medium mt-0.5 transition-colors" id="progressRemainingHint">只剩 2 件即可安心啟程</span>
+</div>
+<!-- Crisp Ring Indicator -->
+<div class="relative w-18 h-18 shrink-0 flex items-center justify-center">
+<svg class="w-16 h-16 -rotate-90 transform" viewbox="0 0 72 72">
+<circle class="text-black/[0.05]" cx="36" cy="36" fill="none" r="30" stroke="currentColor" stroke-width="5"></circle>
+<circle class="text-primary transition-all duration-500 ease-out" cx="36" cy="36" fill="none" id="progressCircle" r="30" stroke="currentColor" stroke-dasharray="188.4" stroke-dashoffset="62.8" stroke-linecap="round" stroke-width="5"></circle>
+</svg>
+<div class="absolute flex flex-col items-center justify-center">
+<span class="text-[14px] font-bold text-on-surface tracking-tight" id="percentText">67%</span>
+</div>
+</div>
+</div>
+<!-- Section 1: Everyday Must-Haves (日常三大必備) -->
+<div class="flex flex-col gap-2 pt-1">
+<div class="flex items-center justify-between px-1">
+<span class="font-headline-sm text-[14px] text-on-surface-variant font-semibold tracking-wide uppercase">日常三大必備</span>
+<span class="text-[11px] text-on-surface-variant/60 font-medium">基本隨身</span>
+</div>
+<!-- Items -->
+<div class="flex flex-col gap-2">
+<!-- Item 1: Phone -->
+<div class="item-card checklist-item select-none cursor-pointer bg-surface-container-lowest border border-black/[0.03] rounded-2xl p-4 flex items-center justify-between gap-3 shadow-[0_1px_4px_rgba(0,0,0,0.02)] hover:border-black/[0.07]" data-checked="true" onclick="toggleItem(this)">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="check-box checkbox-spring w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center shrink-0 shadow-sm shadow-primary/25">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="item-title text-[15px] text-on-surface-variant line-through font-normal truncate transition-all">手機 (iPhone 15 Pro)</span>
+<span class="text-[12px] text-on-surface-variant/60 font-normal">口袋放置 · 電量 92%</span>
+</div>
+</div>
+<span class="status-badge text-[12px] text-on-surface-variant/60 font-medium shrink-0">隨身</span>
+</div>
+<!-- Item 2: Wallet -->
+<div class="item-card checklist-item select-none cursor-pointer bg-surface-container-lowest border border-black/[0.03] rounded-2xl p-4 flex items-center justify-between gap-3 shadow-[0_1px_4px_rgba(0,0,0,0.02)] hover:border-black/[0.07]" data-checked="true" onclick="toggleItem(this)">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="check-box checkbox-spring w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center shrink-0 shadow-sm shadow-primary/25">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="item-title text-[15px] text-on-surface-variant line-through font-normal truncate transition-all">錢包與證件</span>
+<span class="text-[12px] text-on-surface-variant/60 font-normal">內含悠遊卡與備用現鈔</span>
+</div>
+</div>
+<span class="status-badge text-[12px] text-on-surface-variant/60 font-medium shrink-0">隨身</span>
+</div>
+<!-- Item 3: Keys -->
+<div class="item-card checklist-item select-none cursor-pointer bg-surface-container-lowest border border-black/[0.03] rounded-2xl p-4 flex items-center justify-between gap-3 shadow-[0_1px_4px_rgba(0,0,0,0.02)] hover:border-black/[0.07]" data-checked="true" onclick="toggleItem(this)">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="check-box checkbox-spring w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center shrink-0 shadow-sm shadow-primary/25">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="item-title text-[15px] text-on-surface-variant line-through font-normal truncate transition-all">家門鑰匙與門禁卡</span>
+<span class="text-[12px] text-on-surface-variant/60 font-normal">大樓門禁感應扣</span>
+</div>
+</div>
+<span class="status-badge text-[12px] text-on-surface-variant/60 font-medium shrink-0">玄關</span>
+</div>
+</div>
+</div>
+<!-- Section 2: Destination-specific Items -->
+<div class="flex flex-col gap-2 pt-2" id="dynamicSectionWrapper">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-[14px] text-on-surface font-bold" id="contextSectionTitle">學校專屬清單</span>
+</div>
+<span class="text-[11px] text-on-surface-variant/70 font-medium" id="contextSectionBadgeText">微積分 09:00</span>
+</div>
+<div class="flex flex-col gap-2" id="contextItemsList">
+<!-- Item 4: Student ID -->
+<div class="item-card checklist-item select-none cursor-pointer bg-surface-container-lowest border border-black/[0.03] rounded-2xl p-4 flex items-center justify-between gap-3 shadow-[0_1px_4px_rgba(0,0,0,0.02)] hover:border-black/[0.07]" data-checked="true" onclick="toggleItem(this)">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="check-box checkbox-spring w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center shrink-0 shadow-sm shadow-primary/25">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="item-title text-[15px] text-on-surface-variant line-through font-normal truncate transition-all">學生證 (圖書館 / 系館)</span>
+<span class="item-desc text-[12px] text-on-surface-variant/60 font-normal">已放置背包外夾層</span>
+</div>
+</div>
+<span class="status-badge text-[12px] text-on-surface-variant/60 font-medium shrink-0">已備齊</span>
+</div>
+<!-- Item 5: Laptop -->
+<div class="item-card checklist-item select-none cursor-pointer bg-surface-container-lowest border border-black/[0.04] rounded-2xl p-4 flex items-center justify-between gap-3 shadow-[0_1px_4px_rgba(0,0,0,0.02)] hover:border-black/[0.08]" data-checked="false" onclick="toggleItem(this)">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="check-box checkbox-spring w-6 h-6 rounded-full border border-outline-variant bg-transparent flex items-center justify-center shrink-0 text-transparent">
+<span class="material-symbols-outlined text-[16px] opacity-0 transition-opacity">check</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="item-title text-[15px] text-on-surface font-semibold truncate transition-all">筆記型電腦 (MacBook) 與課本</span>
+<span class="item-desc text-[12px] text-amber-700/90 font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+              微積分作業確認
+            </span>
+</div>
+</div>
+<span class="status-badge text-[12px] text-amber-700 font-semibold bg-amber-500/10 px-2.5 py-0.5 rounded-full shrink-0">待收納</span>
+</div>
+<!-- Item 6: Headphones -->
+<div class="item-card checklist-item select-none cursor-pointer bg-surface-container-lowest border border-black/[0.04] rounded-2xl p-4 flex items-center justify-between gap-3 shadow-[0_1px_4px_rgba(0,0,0,0.02)] hover:border-black/[0.08]" data-checked="false" onclick="toggleItem(this)">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="check-box checkbox-spring w-6 h-6 rounded-full border border-outline-variant bg-transparent flex items-center justify-center shrink-0 text-transparent">
+<span class="material-symbols-outlined text-[16px] opacity-0 transition-opacity">check</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="item-title text-[15px] text-on-surface font-semibold truncate transition-all">降噪耳機與充電線組</span>
+<span class="item-desc text-[12px] text-on-surface-variant/70 font-normal">AirPods Max &amp; Type-C 線</span>
+</div>
+</div>
+<span class="status-badge text-[12px] text-on-surface-variant/70 font-medium bg-surface-container px-2.5 py-0.5 rounded-full shrink-0">待收納</span>
+</div>
+</div>
+</div>
+<!-- Segmented Context Switcher (Clean, Airy) -->
+<div class="mt-2 flex flex-col gap-2">
+<div class="flex items-center justify-between px-1">
+<span class="text-[12px] text-on-surface-variant font-semibold uppercase tracking-wider">切換今日情境</span>
+<span class="text-[11px] text-on-surface-variant/60 font-medium">即時替換專屬項目</span>
+</div>
+<div class="p-1 rounded-2xl bg-surface-container-low border border-black/[0.03] flex items-center gap-1" id="routeChipsWrapper">
+<button class="route-chip flex-1 py-2 px-2.5 rounded-xl text-center text-[13px] font-semibold transition-all duration-200 bg-surface-container-lowest text-on-surface shadow-xs" data-route="school" onclick="switchRoute('school')" type="button">
+        學校微積分
+      </button>
+<button class="route-chip flex-1 py-2 px-2.5 rounded-xl text-center text-[13px] font-medium text-on-surface-variant hover:text-on-surface transition-all duration-200" data-route="gym" onclick="switchRoute('gym')" type="button">
+        健身房重訓
+      </button>
+<button class="route-chip flex-1 py-2 px-2.5 rounded-xl text-center text-[13px] font-medium text-on-surface-variant hover:text-on-surface transition-all duration-200" data-route="office" onclick="switchRoute('office')" type="button">
+        實習辦公室
+      </button>
+</div>
+</div>
+<!-- Primary Floating Action Controls -->
+<div class="pt-2 pb-3">
+<button class="w-full py-4 px-6 rounded-2xl font-headline-sm text-[16px] font-bold text-white bg-primary hover:bg-[#3d5366] active:scale-[0.985] shadow-[0_4px_16px_rgba(72,97,119,0.22)] transition-all duration-200 flex items-center justify-center gap-2" id="departureBtn" onclick="triggerDeparture()" type="button">
+<span class="material-symbols-outlined text-[20px]" id="departureBtnIcon">check_circle</span>
+<span id="departureBtnLabel">即刻出發 · 檢查完畢 (4/6)</span>
+</button>
+<p class="text-center text-[12px] text-on-surface-variant/60 mt-2 font-normal">
+      離家超過 50 公尺自動進行最終確認
+    </p>
+</div>
+</main>
+<!-- Refined Minimal iOS Tab Bar -->
+<nav class="fixed bottom-0 w-full z-40 pb-safe bg-[#f9f9fc]/90 backdrop-blur-xl border-t border-black/[0.04]">
+<div class="flex items-center justify-around h-15 px-2 max-w-md mx-auto">
+<a aria-current="page" class="flex flex-col items-center justify-center flex-1 h-full gap-0.5 text-primary font-semibold" data-path="today-checklist" href="#">
+<span class="material-symbols-outlined text-[23px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-[11px] tracking-tight">今日檢查</span>
+</a>
+<a class="flex flex-col items-center justify-center flex-1 h-full gap-0.5 text-on-surface-variant/60 hover:text-on-surface transition-colors" data-path="places-geofence" href="#">
+<span class="material-symbols-outlined text-[23px]">location_on</span>
+<span class="text-[11px] tracking-tight">地點圍欄</span>
+</a>
+<a class="flex flex-col items-center justify-center flex-1 h-full gap-0.5 text-on-surface-variant/60 hover:text-on-surface transition-colors" data-path="items-library" href="#">
+<span class="material-symbols-outlined text-[23px]">inventory_2</span>
+<span class="text-[11px] tracking-tight">物品庫</span>
+</a>
+<a class="flex flex-col items-center justify-center flex-1 h-full gap-0.5 text-on-surface-variant/60 hover:text-on-surface transition-colors" data-path="settings-history" href="#">
+<span class="material-symbols-outlined text-[23px]">tune</span>
+<span class="text-[11px] tracking-tight">設定</span>
+</a>
+</div>
+</nav>
+<script>
+  const scenarioData = {
+    school: {
+      name: '大學微積分課',
+      icon: 'school',
+      headerTitle: '國立大學 · 上午 09:00 微積分',
+      badgeText: '微積分 09:00',
+      sectionTitle: '學校專屬清單',
+      items: [
+        {
+          title: '學生證 (圖書館 / 系館)',
+          desc: '已放置背包外夾層',
+          checked: true,
+          badge: '已備齊',
+          alert: false
+        },
+        {
+          title: '筆記型電腦 (MacBook) 與課本',
+          desc: '微積分作業確認',
+          checked: false,
+          badge: '待收納',
+          alert: true
+        },
+        {
+          title: '降噪耳機與充電線組',
+          desc: 'AirPods Max & Type-C 線',
+          checked: false,
+          badge: '待收納',
+          alert: false
+        }
+      ]
+    },
+    gym: {
+      name: '健身房重訓',
+      icon: 'fitness_center',
+      headerTitle: '大安運動中心 · 上午 10:30 重訓',
+      badgeText: '重訓課 10:30',
+      sectionTitle: '健身房專屬清單',
+      items: [
+        {
+          title: '大容量運動水壺 (1000ml)',
+          desc: '已裝滿電解質水',
+          checked: true,
+          badge: '已備齊',
+          alert: false
+        },
+        {
+          title: '吸汗運動毛巾與換洗衣物',
+          desc: '重訓及淋浴更換裝備',
+          checked: false,
+          badge: '待收納',
+          alert: true
+        },
+        {
+          title: '健身房會員手環與藍牙耳機',
+          desc: '置物櫃密碼鎖已備好',
+          checked: false,
+          badge: '待收納',
+          alert: false
+        }
+      ]
+    },
+    office: {
+      name: '實習辦公室',
+      icon: 'work',
+      headerTitle: '信義新創園區 · 上午 10:00 晨會',
+      badgeText: '晨會報告 10:00',
+      sectionTitle: '辦公室專屬清單',
+      items: [
+        {
+          title: '員工識別證與門禁卡',
+          desc: '識別證已掛在背包把手',
+          checked: true,
+          badge: '已備齊',
+          alert: false
+        },
+        {
+          title: '公司筆電與工作隨身碟',
+          desc: 'ThinkPad 簡報投影片檔案',
+          checked: false,
+          badge: '待收納',
+          alert: true
+        },
+        {
+          title: '工作筆記本與名片夾',
+          desc: '週會紀錄專用',
+          checked: true,
+          badge: '已備齊',
+          alert: false
+        }
+      ]
+    }
+  };
+
+  let currentRouteKey = 'school';
+
+  function showToast(message, type = 'normal') {
+    const container = document.getElementById('toastContainer');
+    if (!container) return;
+    
+    container.innerHTML = '';
+    
+    const toast = document.createElement('div');
+    const isSuccess = type === 'success';
+    toast.className = `animate-toast-enter flex items-center gap-2.5 px-4 py-2.5 rounded-full shadow-lg border pointer-events-auto backdrop-blur-md max-w-sm w-fit mx-auto ${
+      isSuccess 
+        ? 'bg-on-surface text-surface border-white/10' 
+        : 'bg-on-surface/90 text-surface border-white/10'
+    }`;
+    
+    const icon = isSuccess ? 'check_circle' : 'notifications_none';
+    toast.innerHTML = `
+      <span class="material-symbols-outlined text-[17px] shrink-0 text-emerald-400">${icon}</span>
+      <span class="text-[13px] font-medium">${message}</span>
+    `;
+
+    container.appendChild(toast);
+
+    setTimeout(() => {
+      toast.classList.remove('animate-toast-enter');
+      toast.classList.add('animate-toast-leave');
+      setTimeout(() => toast.remove(), 260);
+    }, 2800);
+  }
+
+  function updateProgress() {
+    const items = document.querySelectorAll('.checklist-item');
+    let checkedCount = 0;
+    const totalCount = items.length;
+
+    items.forEach(el => {
+      if (el.dataset.checked === 'true') {
+        checkedCount++;
+      }
+    });
+
+    const percent = totalCount === 0 ? 0 : Math.round((checkedCount / totalCount) * 100);
+    const circle = document.getElementById('progressCircle');
+    const countDisplay = document.getElementById('checkedCountDisplay');
+    const totalDisplay = document.getElementById('totalCountDisplay');
+    const percentText = document.getElementById('percentText');
+    const departureBtnLabel = document.getElementById('departureBtnLabel');
+    const departureBtn = document.getElementById('departureBtn');
+    const departureBtnIcon = document.getElementById('departureBtnIcon');
+    const progressRemainingHint = document.getElementById('progressRemainingHint');
+
+    const circumference = 2 * Math.PI * 30; // 188.495
+    if (circle) {
+      const offset = circumference - (percent / 100) * circumference;
+      circle.style.strokeDashoffset = offset;
+    }
+
+    if (countDisplay) countDisplay.textContent = checkedCount;
+    if (totalDisplay) totalDisplay.textContent = `/ ${totalCount} 件`;
+    if (percentText) percentText.textContent = percent + '%';
+
+    const remaining = totalCount - checkedCount;
+
+    if (checkedCount === totalCount && totalCount > 0) {
+      if (progressRemainingHint) {
+        progressRemainingHint.textContent = '所有物品已備齊，可隨時出發';
+        progressRemainingHint.classList.add('text-emerald-700');
+        progressRemainingHint.classList.remove('text-on-surface-variant');
+      }
+      if (departureBtnLabel) {
+        departureBtnLabel.textContent = `全數備齊 · 安心出發 (${checkedCount}/${totalCount})`;
+      }
+      if (departureBtnIcon) {
+        departureBtnIcon.textContent = 'verified';
+      }
+      if (departureBtn) {
+        departureBtn.className = 'w-full py-4 px-6 rounded-2xl font-headline-sm text-[16px] font-bold text-white bg-emerald-600 hover:bg-emerald-700 active:scale-[0.985] shadow-[0_4px_16px_rgba(5,150,105,0.25)] transition-all duration-200 flex items-center justify-center gap-2';
+      }
+    } else {
+      if (progressRemainingHint) {
+        progressRemainingHint.textContent = `只剩 ${remaining} 件即可安心啟程`;
+        progressRemainingHint.classList.remove('text-emerald-700');
+        progressRemainingHint.classList.add('text-on-surface-variant');
+      }
+      if (departureBtnLabel) {
+        departureBtnLabel.textContent = `即刻出發 · 檢查完畢 (${checkedCount}/${totalCount})`;
+      }
+      if (departureBtnIcon) {
+        departureBtnIcon.textContent = 'check_circle';
+      }
+      if (departureBtn) {
+        departureBtn.className = 'w-full py-4 px-6 rounded-2xl font-headline-sm text-[16px] font-bold text-white bg-primary hover:bg-[#3d5366] active:scale-[0.985] shadow-[0_4px_16px_rgba(72,97,119,0.22)] transition-all duration-200 flex items-center justify-center gap-2';
+      }
+    }
+  }
+
+  function toggleItem(el) {
+    const isChecked = el.dataset.checked === 'true';
+    const nextState = !isChecked;
+    el.dataset.checked = nextState ? 'true' : 'false';
+
+    const box = el.querySelector('.check-box');
+    const title = el.querySelector('.item-title');
+    const checkIcon = box ? box.querySelector('.material-symbols-outlined') : null;
+    const badge = el.querySelector('.status-badge');
+
+    if (nextState) {
+      if (box) {
+        box.className = 'check-box checkbox-spring w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center shrink-0 shadow-sm shadow-primary/25';
+      }
+      if (checkIcon) {
+        checkIcon.classList.remove('opacity-0');
+        checkIcon.classList.add('opacity-100');
+      }
+      if (title) {
+        title.className = 'item-title text-[15px] text-on-surface-variant line-through font-normal truncate transition-all';
+      }
+      if (badge) {
+        badge.textContent = '已備齊';
+        badge.className = 'status-badge text-[12px] text-on-surface-variant/60 font-medium shrink-0';
+      }
+    } else {
+      if (box) {
+        box.className = 'check-box checkbox-spring w-6 h-6 rounded-full border border-outline-variant bg-transparent flex items-center justify-center shrink-0 text-transparent';
+      }
+      if (checkIcon) {
+        checkIcon.classList.remove('opacity-100');
+        checkIcon.classList.add('opacity-0');
+      }
+      if (title) {
+        title.className = 'item-title text-[15px] text-on-surface font-semibold truncate transition-all';
+      }
+      if (badge) {
+        badge.textContent = '待收納';
+        badge.className = 'status-badge text-[12px] text-amber-700 font-semibold bg-amber-500/10 px-2.5 py-0.5 rounded-full shrink-0';
+      }
+    }
+
+    updateProgress();
+  }
+
+  function switchRoute(routeKey) {
+    if (!scenarioData[routeKey]) return;
+    currentRouteKey = routeKey;
+    const data = scenarioData[routeKey];
+
+    const destIcon = document.getElementById('destinationIcon');
+    const destTitle = document.getElementById('destinationTitle');
+    if (destIcon) destIcon.textContent = data.icon;
+    if (destTitle) destTitle.textContent = data.headerTitle;
+
+    const secTitle = document.getElementById('contextSectionTitle');
+    const secBadgeText = document.getElementById('contextSectionBadgeText');
+    if (secTitle) secTitle.textContent = data.sectionTitle;
+    if (secBadgeText) secBadgeText.textContent = data.badgeText;
+
+    const chips = document.querySelectorAll('.route-chip');
+    chips.forEach(chip => {
+      const match = chip.getAttribute('data-route') === routeKey;
+      if (match) {
+        chip.className = 'route-chip flex-1 py-2 px-2.5 rounded-xl text-center text-[13px] font-semibold transition-all duration-200 bg-surface-container-lowest text-on-surface shadow-xs';
+      } else {
+        chip.className = 'route-chip flex-1 py-2 px-2.5 rounded-xl text-center text-[13px] font-medium text-on-surface-variant hover:text-on-surface transition-all duration-200';
+      }
+    });
+
+    const listWrapper = document.getElementById('contextItemsList');
+    if (listWrapper) {
+      listWrapper.innerHTML = '';
+      data.items.forEach(item => {
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'item-card checklist-item select-none cursor-pointer bg-surface-container-lowest border border-black/[0.04] rounded-2xl p-4 flex items-center justify-between gap-3 shadow-[0_1px_4px_rgba(0,0,0,0.02)] hover:border-black/[0.08]';
+        itemDiv.setAttribute('data-checked', item.checked ? 'true' : 'false');
+        itemDiv.onclick = function() { toggleItem(itemDiv); };
+
+        itemDiv.innerHTML = `
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="check-box checkbox-spring w-6 h-6 rounded-full ${item.checked ? 'bg-primary text-white shadow-sm shadow-primary/25' : 'border border-outline-variant bg-transparent text-transparent'} flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px] ${item.checked ? 'opacity-100' : 'opacity-0'} transition-opacity">check</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="item-title text-[15px] ${item.checked ? 'text-on-surface-variant line-through font-normal' : 'text-on-surface font-semibold'} truncate transition-all">${item.title}</span>
+              <span class="item-desc text-[12px] ${!item.checked && item.alert ? 'text-amber-700/90 font-medium flex items-center gap-1' : 'text-on-surface-variant/60 font-normal'}">
+                ${!item.checked && item.alert ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>' : ''}
+                ${item.desc}
+              </span>
+            </div>
+          </div>
+          <span class="status-badge text-[12px] ${item.checked ? 'text-on-surface-variant/60 font-medium' : 'text-amber-700 font-semibold bg-amber-500/10 px-2.5 py-0.5 rounded-full'} shrink-0">${item.checked ? '已備齊' : '待收納'}</span>
+        `;
+        listWrapper.appendChild(itemDiv);
+      });
+    }
+
+    updateProgress();
+    showToast(`已載入：${data.name}`);
+  }
+
+  function triggerDeparture() {
+    const items = document.querySelectorAll('.checklist-item');
+    let unchecked = 0;
+    items.forEach(el => {
+      if (el.dataset.checked !== 'true') unchecked++;
+    });
+
+    if (unchecked > 0) {
+      showToast(`還有 ${unchecked} 件物品尚未收納確認`);
+    } else {
+      showToast('所有物品已備齊，祝今天一切順利！', 'success');
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    updateProgress();
+  });
+</script>
+</body></html>

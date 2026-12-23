@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-secondary-fixed": "#0f1c2a", "on-surface-variant": "#43474c", "surface-dim": "#dadadd", "on-secondary-container": "#576474", "inverse-surface": "#2f3033", "surface-tint": "#486177", "on-error": "#ffffff", "secondary-container": "#d3e1f4", "secondary-fixed": "#d6e4f7", "on-tertiary-container": "#7c561d", "secondary-fixed-dim": "#bac8db", tertiary: "#7d571e", "on-primary-fixed": "#001d31", "on-error-container": "#93000a", error: "#ba1a1a", "on-tertiary": "#ffffff", "surface-container": "#eeedf1", "surface-container-lowest": "#ffffff", "on-primary-fixed-variant": "#30495e", "surface-container-low": "#f4f3f6", "on-primary-container": "#486076", "on-primary": "#ffffff", "surface-container-high": "#e8e8eb", "primary-fixed-dim": "#b0c9e3", "primary-fixed": "#cce5ff", background: "#f9f9fc", "error-container": "#ffdad6", "tertiary-fixed-dim": "#f0be7b", "outline-variant": "#c3c7cd", "on-surface": "#1a1c1e", "tertiary-container": "#ffd093", "on-secondary": "#ffffff", "on-secondary-fixed-variant": "#3b4857", secondary: "#535f70", "surface-container-highest": "#e2e2e5", "primary-container": "#c1dbf5", "inverse-on-surface": "#f1f0f4", "on-background": "#1a1c1e", "inverse-primary": "#b0c9e3", "surface-bright": "#f9f9fc", "tertiary-fixed": "#ffddb4", outline: "#73777d", "surface-variant": "#e2e2e5", surface: "#f9f9fc", primary: "#486177", "on-tertiary-fixed": "#291800", "on-tertiary-fixed-variant": "#624006"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {"gutter-sm": "0.75rem", "space-xs": "0.25rem", "margin-sm": "0.75rem", "gutter-lg": "1.5rem", "space-sm": "0.5rem", "space-xl": "2rem", "margin-lg": "1.5rem", "space-lg": "1.5rem", "space-md": "1rem", margin: "1rem", gutter: "1rem"}, fontFamily: {"body-sm": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "headline-xl-mobile": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], headline: ["Plus Jakarta Sans"], display: ["Plus Jakarta Sans"], body: ["Plus Jakarta Sans"], label: ["Plus Jakarta Sans"]}, fontSize: {"body-sm": ["13px", {lineHeight: "18px", fontWeight: "400"}], "label-md": ["11px", {lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "700"}], "headline-lg": ["30px", {lineHeight: "38px", letterSpacing: "-0.02em", fontWeight: "700"}], "headline-lg-mobile": ["22px", {lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "700"}], "body-md": ["14px", {lineHeight: "20px", fontWeight: "400"}], "headline-xl": ["36px", {lineHeight: "44px", letterSpacing: "-0.03em", fontWeight: "800"}], "headline-sm": ["17px", {lineHeight: "22px", fontWeight: "600"}], "headline-md": ["20px", {lineHeight: "26px", letterSpacing: "-0.01em", fontWeight: "700"}], "headline-xl-mobile": ["28px", {lineHeight: "34px", letterSpacing: "-0.02em", fontWeight: "800"}], "label-lg": ["13px", {lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "700"}], "body-lg": ["16px", {lineHeight: "24px", fontWeight: "500"}], "label-sm": ["10px", {lineHeight: "12px", letterSpacing: "0.05em", fontWeight: "600"}]}}}};</script><style>@layer base{html,body{width:100%;margin:0;padding:0;min-height:100%;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.content-fade-in{animation:fadeInUp 0.28s cubic-bezier(0.16,1,0.3,1) forwards;}@keyframes fadeInUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style></head><body class="bg-background font-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="PackPulse Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBDWvHWr3ROnKi67YEADz8ozGz1fOhXXqmsUTi6NhMpJJESt3e_v58IJ9zlR-KF4PopKpEzG3eJSAc7wV2pMb2Z9xysHUEwByc05gdLQgJh_0n53b5wUbSDgkvagohuzB8-cWGXVLfhyXl9lIwVyPbbe_x2AnTQTypA-uQjS4-OahGDUx77xtH30om0Y7z5QLBQ2FQftWgMrBdVNqjAyIMQDyAol_gLISZ6NXiGfaSf"/><div class="flex flex-col"><div class="flex items-center gap-1.5"><span class="font-headline-sm text-headline-sm text-primary font-bold tracking-tight">PackPulse</span><span class="font-label-sm text-label-sm text-on-surface-variant">Schedule Timetable</span></div><div class="inline-flex items-center gap-1 bg-surface-container px-2 py-0.5 rounded-full w-fit"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span><span class="material-symbols-outlined text-[13px] text-primary">near_me</span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">台北市 · 住家範圍內</span></div></div></div><div class="flex items-center gap-space-xs"><button aria-label="通知" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-24 px-margin bg-background min-h-screen"><div class="flex flex-col w-full pb-10 space-y-5">
+<!-- View Mode Switcher & Semester Tag -->
+<div class="flex items-center justify-between pt-1">
+<div class="inline-flex p-1 bg-surface-container rounded-full shadow-inner">
+<button class="px-3.5 py-1.5 rounded-full font-label-md text-label-md transition-all duration-200 bg-surface-container-lowest text-primary shadow-sm" id="btn-mode-timetable" onclick="switchMode('timetable')">
+        課表模式
+      </button>
+<button class="px-3.5 py-1.5 rounded-full font-label-md text-label-md transition-all duration-200 text-on-surface-variant hover:text-on-surface" id="btn-mode-calendar" onclick="switchMode('calendar')">
+        行程日曆
+      </button>
+</div>
+<div class="flex items-center gap-1.5 bg-secondary-container/60 px-2.5 py-1 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm text-on-secondary-container font-semibold" id="semester-badge">113-1 學期 · 第 8 週</span>
+</div>
+</div>
+<!-- Weekly Horizontal Calendar Strip -->
+<div class="bg-surface-container-lowest rounded-2xl p-3 shadow-sm flex flex-col gap-2">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary">calendar_today</span>
+<span class="font-label-lg text-label-lg font-bold" id="calendar-header-title">2024年 10月</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<button class="w-6 h-6 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors" onclick="shiftWeek(-1)">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+</button>
+<span class="font-label-sm text-label-sm" id="current-week-label">本週</span>
+<button class="w-6 h-6 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors" onclick="shiftWeek(1)">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Week Days Grid -->
+<div class="grid grid-cols-5 gap-2" id="weekdays-grid">
+<!-- Mon -->
+<button class="day-tab flex flex-col items-center py-2 px-1 rounded-xl transition-all duration-200 text-on-surface-variant hover:bg-surface-container-low" data-day="mon" onclick="selectDay('mon')">
+<span class="font-label-sm text-label-sm opacity-70">週一</span>
+<span class="font-headline-sm text-headline-sm mt-0.5 font-bold">21</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant mt-1 day-dot"></span>
+</button>
+<!-- Tue -->
+<button class="day-tab flex flex-col items-center py-2 px-1 rounded-xl transition-all duration-200 text-on-surface-variant hover:bg-surface-container-low" data-day="tue" onclick="selectDay('tue')">
+<span class="font-label-sm text-label-sm opacity-70">週二</span>
+<span class="font-headline-sm text-headline-sm mt-0.5 font-bold">22</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant mt-1 day-dot"></span>
+</button>
+<!-- Wed (Today / Active default) -->
+<button class="day-tab flex flex-col items-center py-2 px-1 rounded-xl bg-primary text-on-primary shadow-md relative overflow-hidden transition-all duration-200" data-day="wed" onclick="selectDay('wed')">
+<span class="font-label-sm text-label-sm opacity-90">今日 週三</span>
+<span class="font-headline-sm text-headline-sm mt-0.5 font-bold">23</span>
+<div class="flex gap-0.5 mt-1 day-indicator">
+<span class="w-1 h-1 rounded-full bg-tertiary-fixed"></span>
+<span class="w-1 h-1 rounded-full bg-tertiary-fixed"></span>
+<span class="w-1 h-1 rounded-full bg-tertiary-fixed"></span>
+</div>
+</button>
+<!-- Thu -->
+<button class="day-tab flex flex-col items-center py-2 px-1 rounded-xl transition-all duration-200 text-on-surface-variant hover:bg-surface-container-low" data-day="thu" onclick="selectDay('thu')">
+<span class="font-label-sm text-label-sm opacity-70">週四</span>
+<span class="font-headline-sm text-headline-sm mt-0.5 font-bold">24</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant mt-1 day-dot"></span>
+</button>
+<!-- Fri -->
+<button class="day-tab flex flex-col items-center py-2 px-1 rounded-xl transition-all duration-200 text-on-surface-variant hover:bg-surface-container-low" data-day="fri" onclick="selectDay('fri')">
+<span class="font-label-sm text-label-sm opacity-70">週五</span>
+<span class="font-headline-sm text-headline-sm mt-0.5 font-bold">25</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant mt-1 day-dot"></span>
+</button>
+</div>
+</div>
+<!-- Smart Departure Overview Card Container -->
+<div class="transition-all duration-300" id="smart-departure-container">
+<!-- Dynamic Content Rendered by JS -->
+</div>
+<!-- Timeline / Course List Header -->
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold" id="day-list-heading">今日課程與活動</h2>
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full font-label-sm text-label-sm font-bold" id="day-activity-badge">4 堂活動</span>
+</div>
+<button class="font-label-sm text-label-sm text-primary flex items-center gap-0.5 hover:underline" onclick="toggleFilterModal()">
+<span class="material-symbols-outlined text-[15px]">tune</span> 篩選視圖
+</button>
+</div>
+<!-- Timeline Stream Container -->
+<div class="relative flex flex-col space-y-4" id="timeline-stream-container">
+<!-- Visual timeline track -->
+<div class="absolute left-[17px] top-6 bottom-6 w-0.5 bg-surface-container-high -z-0"></div>
+<!-- Dynamic Course Cards will be injected here -->
+<div class="flex flex-col space-y-4 relative z-10" id="course-cards-container"></div>
+</div>
+<!-- Sync Action & Import Buttons -->
+<div class="flex flex-col gap-2.5 pt-2">
+<button class="w-full h-12 bg-primary text-on-primary rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm hover:opacity-95 active:scale-[0.99] transition-all" onclick="handleAddEvent()">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+      新增課程或自訂活動
+    </button>
+<div class="grid grid-cols-2 gap-2">
+<button class="h-10 bg-surface-container-lowest hover:bg-surface-container text-on-surface-variant rounded-xl font-label-sm text-label-sm flex items-center justify-center gap-1.5 transition-colors shadow-xs" onclick="handleSync('Google Calendar')">
+<span class="material-symbols-outlined text-[16px] text-primary">sync</span>
+        一鍵同步 Google Calendar
+      </button>
+<button class="h-10 bg-surface-container-lowest hover:bg-surface-container text-on-surface-variant rounded-xl font-label-sm text-label-sm flex items-center justify-center gap-1.5 transition-colors shadow-xs" onclick="handleSync('學校課表 (.ics)')">
+<span class="material-symbols-outlined text-[16px] text-primary">file_download</span>
+        匯入學校課表 (.ics)
+      </button>
+</div>
+</div>
+<!-- AI Smart Prevention Bottom Note -->
+<div class="bg-surface-container-low rounded-2xl p-3.5 flex items-start gap-3 text-on-surface-variant">
+<div class="w-8 h-8 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-md text-label-md text-on-surface font-bold">AI 智慧防忘自動化連動</span>
+<p class="font-body-sm text-body-sm leading-relaxed" id="ai-smart-note">
+        PackPulse 依據課表即時時段，將於出發前 15 分鐘自動將所需課本與器材帶入「今日檢查清單」，並透過地理圍欄確保不遺漏任何物品。
+      </p>
+</div>
+</div>
+</div>
+</main><div class="fixed top-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none transition-all duration-300 transform opacity-0 translate-y-[-8px] flex items-center gap-2.5 px-4 py-2.5 rounded-full shadow-lg border border-outline-variant/30 backdrop-blur-md" id="notification-toast"><span class="material-symbols-outlined text-[18px]" id="toast-icon">notifications_active</span><span class="font-label-md text-label-md font-medium tracking-wide" id="toast-message"></span></div><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_-8px_24px_-4px_rgba(15,23,42,0.06)] rounded-t-2xl" data-active-classes="text-primary font-bold"><div class="flex items-center justify-around h-16 px-space-xs"><a class="flex flex-col items-center justify-center flex-1 h-full gap-0.5 text-on-surface-variant hover:text-primary transition-colors" data-path="today-checklist" href="#"><span class="material-symbols-outlined text-[24px]">check_circle</span><span class="font-label-md text-label-md">今日檢查</span></a><a aria-current="page" class="flex flex-col items-center justify-center flex-1 h-full gap-0.5 transition-colors text-primary font-bold" data-path="schedule-timetable" href="#"><span class="material-symbols-outlined text-[24px]">calendar_month</span><span class="font-label-md text-label-md">課表行事曆</span></a><a class="flex flex-col items-center justify-center flex-1 h-full gap-0.5 text-on-surface-variant hover:text-primary transition-colors" data-path="places-geofence" href="#"><span class="material-symbols-outlined text-[24px]">location_on</span><span class="font-label-md text-label-md">地點情境</span></a><a class="flex flex-col items-center justify-center flex-1 h-full gap-0.5 text-on-surface-variant hover:text-primary transition-colors" data-path="items-library" href="#"><span class="material-symbols-outlined text-[24px]">inventory_2</span><span class="font-label-md text-label-md">物品庫</span></a><a class="flex flex-col items-center justify-center flex-1 h-full gap-0.5 text-on-surface-variant hover:text-primary transition-colors" data-path="settings-history" href="#"><span class="material-symbols-outlined text-[24px]">tune</span><span class="font-label-md text-label-md">提醒設定</span></a></div></nav>
+<script>
+  // Complete Course Schedule Data for Mon-Fri
+  const scheduleData = {
+    mon: {
+      dateText: "10月21日 (週一)",
+      isToday: false,
+      upcoming: {
+        status: "準備出發 · 預計 08:30 出門",
+        title: "普通物理學 (General Physics)",
+        time: "09:00 - 10:40",
+        location: "理工大樓 302 階梯教室",
+        geofence: "GPS 圍欄已綁定",
+        badge: "理工學院",
+        itemsCount: 3,
+        syncRate: "100% 同步",
+        items: [
+          { name: "普物講義課本", icon: "menu_book" },
+          { name: "工程計算機", icon: "calculate" },
+          { name: "實驗紀錄簿", icon: "edit_note" }
+        ]
+      },
+      courses: [
+        {
+          id: "c-mon-1",
+          time: "09:00 - 10:40",
+          tag: "必修 · 3學分",
+          tagClass: "bg-tertiary-container/40 text-on-tertiary-container",
+          title: "普通物理學 (General Physics)",
+          instructor: "張健銘 教授",
+          location: "理工大樓 302 階梯教室",
+          icon: "menu_book",
+          iconBg: "bg-primary text-on-primary",
+          alertActive: true,
+          items: ["普物講義", "工程計算機", "實驗紀錄簿"]
+        },
+        {
+          id: "c-mon-2",
+          time: "13:30 - 15:20",
+          tag: "選修 · 2學分",
+          tagClass: "bg-secondary-container/50 text-on-secondary-container",
+          title: "人工智慧導論 (Intro to AI)",
+          instructor: "陳昭華 副教授",
+          location: "電資館 204 多媒體教室",
+          icon: "psychology",
+          iconBg: "bg-surface-container-high text-on-surface-variant",
+          alertActive: true,
+          items: ["筆記型電腦", "充電器", "AI 論文講義"]
+        },
+        {
+          id: "c-mon-3",
+          time: "15:30 - 17:00",
+          tag: "語言選修",
+          tagClass: "bg-secondary-container/50 text-on-secondary-container",
+          title: "英文聽講與會話 (English Oral Practice)",
+          instructor: "Sarah Miller 講師",
+          location: "外語中心 101 會話室",
+          icon: "record_voice_over",
+          iconBg: "bg-surface-container-high text-on-surface-variant",
+          alertActive: false,
+          items: ["外語教材", "降噪耳機", "口說筆記本"]
+        }
+      ]
+    },
+    tue: {
+      dateText: "10月22日 (週二)",
+      isToday: false,
+      upcoming: {
+        status: "上午課程 · 10:00 開始",
+        title: "離散數學 (Discrete Mathematics)",
+        time: "10:00 - 12:00",
+        location: "資訊大樓 105 講堂",
+        geofence: "已加入日程",
+        badge: "資工核心",
+        itemsCount: 3,
+        syncRate: "已完成校對",
+        items: [
+          { name: "離散課本講義", icon: "menu_book" },
+          { name: "iPad Pro + Apple Pencil", icon: "tablet_mac" },
+          { name: "學生證", icon: "badge" }
+        ]
+      },
+      courses: [
+        {
+          id: "c-tue-1",
+          time: "10:00 - 12:00",
+          tag: "必修 · 3學分",
+          tagClass: "bg-tertiary-container/40 text-on-tertiary-container",
+          title: "離散數學 (Discrete Mathematics)",
+          instructor: "李國樑 講座教授",
+          location: "資訊大樓 105 講堂",
+          icon: "calculate",
+          iconBg: "bg-primary text-on-primary",
+          alertActive: true,
+          items: ["離散數學講義", "iPad Pro", "草稿紙夾"]
+        },
+        {
+          id: "c-tue-2",
+          time: "14:00 - 16:30",
+          tag: "實習專題 · 3學分",
+          tagClass: "bg-primary-container text-on-primary-container",
+          title: "軟體工程專題實作 (Software Studio)",
+          instructor: "周文豪 業界專家",
+          location: "創新育成中心 3F 開發室",
+          icon: "code",
+          iconBg: "bg-secondary-container text-on-secondary-container",
+          alertActive: true,
+          geofenceTag: "地理圍欄連動",
+          items: ["MacBook Pro", "隨身硬碟", "專案需求規格書"]
+        }
+      ]
+    },
+    wed: {
+      dateText: "10月23日 (今日週三)",
+      isToday: true,
+      upcoming: {
+        status: "即將到來 · 45 分鐘後出發",
+        title: "微積分高等解析",
+        time: "09:00 - 10:40",
+        location: "綜合大樓 201 教室",
+        geofence: "GPS 圍欄已綁定",
+        badge: "必修進階",
+        itemsCount: 4,
+        syncRate: "100% 同步",
+        items: [
+          { name: "微積分講義", icon: "menu_book" },
+          { name: "筆記型電腦", icon: "laptop_mac" },
+          { name: "工程計算機", icon: "calculate" },
+          { name: "學生證", icon: "badge" }
+        ]
+      },
+      courses: [
+        {
+          id: "c-wed-1",
+          time: "09:00 - 10:40",
+          tag: "必修 · 3學分",
+          tagClass: "bg-tertiary-container/40 text-on-tertiary-container",
+          title: "微積分高等解析 (Calculus II)",
+          instructor: "林信宏 教授",
+          location: "綜合大樓 201",
+          icon: "functions",
+          iconBg: "bg-primary text-on-primary",
+          alertActive: true,
+          items: ["微積分課本", "MacBook Pro", "計算機"]
+        },
+        {
+          id: "c-wed-2",
+          time: "11:00 - 12:30",
+          tag: "選修",
+          tagClass: "bg-secondary-container/50 text-on-secondary-container",
+          title: "程式設計與演算法 (Algorithms)",
+          instructor: "柯思翰 助理教授",
+          location: "電資館 305 機房",
+          icon: "terminal",
+          iconBg: "bg-surface-container-high text-on-surface-variant",
+          alertActive: false,
+          items: ["MacBook Pro", "Type-C 隨身碟", "充電器與電線"]
+        },
+        {
+          id: "c-wed-3",
+          time: "13:30 - 15:20",
+          tag: "體育專案",
+          tagClass: "bg-tertiary-fixed text-on-tertiary-fixed font-semibold",
+          title: "體育：羽球專題 (Badminton)",
+          instructor: "黃金豐 教練",
+          location: "體育館 3F 綜合球場",
+          icon: "sports_tennis",
+          iconBg: "bg-tertiary-container text-on-tertiary-container",
+          alertActive: true,
+          geofenceTag: "地理圍欄連動",
+          items: ["Yonex 羽球拍", "運動服套裝", "運動水壺", "運動毛巾"]
+        },
+        {
+          id: "c-wed-4",
+          time: "16:00 - 17:30",
+          tag: "研討會",
+          tagClass: "bg-surface-container-high text-on-surface",
+          title: "專題研究討論會 (Lab Meeting)",
+          instructor: "吳啟民 指導教授",
+          location: "實驗室 402 會議室",
+          icon: "science",
+          iconBg: "bg-surface-container-high text-on-surface-variant",
+          alertActive: false,
+          items: ["專題文獻資料", "筆電", "實驗室門禁卡"]
+        }
+      ]
+    },
+    thu: {
+      dateText: "10月24日 (週四)",
+      isToday: false,
+      upcoming: {
+        status: "即將到來 · 09:00 第一堂課",
+        title: "資料結構與物件導向 (Data Structures)",
+        time: "09:00 - 11:40",
+        location: "電資館 301 演講廳",
+        geofence: "GPS 圍欄已綁定",
+        badge: "系核心必修",
+        itemsCount: 3,
+        syncRate: "100% 同步",
+        items: [
+          { name: "MacBook Pro", icon: "laptop_mac" },
+          { name: "Type-C 轉接線", icon: "cable" },
+          { name: "程式設計筆記", icon: "edit_note" }
+        ]
+      },
+      courses: [
+        {
+          id: "c-thu-1",
+          time: "09:00 - 11:40",
+          tag: "必修 · 3學分",
+          tagClass: "bg-tertiary-container/40 text-on-tertiary-container",
+          title: "資料結構與物件導向 (Data Structures)",
+          instructor: "廖振宇 副教授",
+          location: "電資館 301 演講廳",
+          icon: "account_tree",
+          iconBg: "bg-primary text-on-primary",
+          alertActive: true,
+          items: ["MacBook Pro", "Type-C 隨身碟", "課堂筆記本"]
+        },
+        {
+          id: "c-thu-2",
+          time: "13:30 - 15:20",
+          tag: "核心通識 · 2學分",
+          tagClass: "bg-secondary-container/50 text-on-secondary-container",
+          title: "心理學與現代生活 (Psychology)",
+          instructor: "孫若薇 教授",
+          location: "綜合大樓 102 階梯教室",
+          icon: "self_improvement",
+          iconBg: "bg-surface-container-high text-on-surface-variant",
+          alertActive: false,
+          items: ["心理學讀本", "筆記本", "保溫水壺"]
+        },
+        {
+          id: "c-thu-3",
+          time: "16:00 - 18:00",
+          tag: "課外社團",
+          tagClass: "bg-tertiary-fixed text-on-tertiary-fixed font-semibold",
+          title: "弦樂社每週團練 (Orchestra Rehearsal)",
+          instructor: "學長姐合奏指導",
+          location: "學生活動中心 401 排練室",
+          icon: "music_note",
+          iconBg: "bg-tertiary-container text-on-tertiary-container",
+          alertActive: true,
+          items: ["樂譜專用夾", "小提琴配件包", "松香與肩墊"]
+        }
+      ]
+    },
+    fri: {
+      dateText: "10月25日 (週五)",
+      isToday: false,
+      upcoming: {
+        status: "上午專注 · 10:00 開始",
+        title: "作業系統原理 (Operating Systems)",
+        time: "10:00 - 12:00",
+        location: "資訊大樓 203 電腦室",
+        geofence: "GPS 圍欄已綁定",
+        badge: "資工核心",
+        itemsCount: 3,
+        syncRate: "100% 同步",
+        items: [
+          { name: "筆記型電腦", icon: "laptop_mac" },
+          { name: "恐龍書講義", icon: "menu_book" },
+          { name: "隨身外接碟", icon: "save" }
+        ]
+      },
+      courses: [
+        {
+          id: "c-fri-1",
+          time: "10:00 - 12:00",
+          tag: "必修 · 3學分",
+          tagClass: "bg-tertiary-container/40 text-on-tertiary-container",
+          title: "作業系統原理 (Operating Systems)",
+          instructor: "郭博仁 教授",
+          location: "資訊大樓 203 電腦室",
+          icon: "memory",
+          iconBg: "bg-primary text-on-primary",
+          alertActive: true,
+          items: ["筆記型電腦", "課本講義", "Linux 開發環境硬碟"]
+        },
+        {
+          id: "c-fri-2",
+          time: "14:00 - 16:00",
+          tag: "實驗室報告",
+          tagClass: "bg-secondary-container/50 text-on-secondary-container",
+          title: "實驗室進度報告 (Lab Presentation)",
+          instructor: "吳啟民 指導教授",
+          location: "研發處 2F 第二會議室",
+          icon: "co_present",
+          iconBg: "bg-surface-container-high text-on-surface-variant",
+          alertActive: true,
+          items: ["簡報筆", "隨身碟", "研討論文印本"]
+        },
+        {
+          id: "c-fri-3",
+          time: "18:30 - 20:30",
+          tag: "個人排程 · 運動",
+          tagClass: "bg-tertiary-fixed text-on-tertiary-fixed font-semibold",
+          title: "週末運動：健身房自主重訓",
+          instructor: "自主鍛鍊",
+          location: "重訓館 / 體能重訓室",
+          icon: "fitness_center",
+          iconBg: "bg-tertiary-container text-on-tertiary-container",
+          alertActive: false,
+          geofenceTag: "場館打卡提醒",
+          items: ["運動服裝", "乳清搖搖杯", "運動毛巾", "藍牙耳機"]
+        }
+      ]
+    }
+  };
+
+  let currentSelectedDay = 'wed';
+  let toastTimer = null;
+
+  function showToast(message, isEnabled) {
+    const toast = document.getElementById('notification-toast');
+    const toastMessage = document.getElementById('toast-message');
+    const toastIcon = document.getElementById('toast-icon');
+
+    if (!toast || !toastMessage || !toastIcon) return;
+
+    if (toastTimer) {
+      clearTimeout(toastTimer);
+    }
+
+    toastMessage.textContent = message;
+    if (isEnabled) {
+      toastIcon.textContent = 'notifications_active';
+      toast.className = "fixed top-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none transition-all duration-300 transform flex items-center gap-2.5 px-4 py-2.5 rounded-full shadow-lg border border-primary/20 backdrop-blur-md bg-surface-container-lowest/95 text-primary opacity-100 translate-y-0 scale-100";
+    } else {
+      toastIcon.textContent = 'notifications_off';
+      toast.className = "fixed top-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none transition-all duration-300 transform flex items-center gap-2.5 px-4 py-2.5 rounded-full shadow-lg border border-outline-variant/40 backdrop-blur-md bg-surface-container-lowest/95 text-on-surface-variant opacity-100 translate-y-0 scale-100";
+    }
+
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('opacity-100', 'translate-y-0', 'scale-100');
+      toast.classList.add('opacity-0', 'translate-y-[-8px]', 'scale-95');
+    }, 2400);
+  }
+
+  // Render Day Schedule
+  function selectDay(dayKey) {
+    if (!scheduleData[dayKey]) return;
+    currentSelectedDay = dayKey;
+    const data = scheduleData[dayKey];
+
+    // Update Day Tabs Styling
+    const tabs = document.querySelectorAll('.day-tab');
+    tabs.forEach(tab => {
+      const tabDay = tab.getAttribute('data-day');
+      const isSelected = (tabDay === dayKey);
+      const isTargetWed = (tabDay === 'wed');
+
+      if (isSelected) {
+        tab.className = "day-tab flex flex-col items-center py-2 px-1 rounded-xl bg-primary text-on-primary shadow-md relative overflow-hidden transition-all duration-200 transform scale-[1.02]";
+        tab.innerHTML = `
+          <span class="font-label-sm text-label-sm opacity-90">${isTargetWed ? '今日 週三' : getDayNameZh(tabDay)}</span>
+          <span class="font-headline-sm text-headline-sm mt-0.5 font-bold">${getDayDateNum(tabDay)}</span>
+          <div class="flex gap-0.5 mt-1 day-indicator">
+            <span class="w-1 h-1 rounded-full bg-tertiary-fixed"></span>
+            <span class="w-1 h-1 rounded-full bg-tertiary-fixed"></span>
+            <span class="w-1 h-1 rounded-full bg-tertiary-fixed"></span>
+          </div>
+        `;
+      } else {
+        tab.className = "day-tab flex flex-col items-center py-2 px-1 rounded-xl transition-all duration-200 text-on-surface-variant hover:bg-surface-container-low";
+        tab.innerHTML = `
+          <span class="font-label-sm text-label-sm opacity-70">${isTargetWed ? '今日' : getDayNameZh(tabDay)}</span>
+          <span class="font-headline-sm text-headline-sm mt-0.5 font-bold">${getDayDateNum(tabDay)}</span>
+          <span class="w-1 h-1 rounded-full bg-outline-variant mt-1 day-dot"></span>
+        `;
+      }
+    });
+
+    // Update Header Text
+    const headerTitle = document.getElementById('calendar-header-title');
+    headerTitle.textContent = `2024年 ${data.dateText}`;
+
+    const heading = document.getElementById('day-list-heading');
+    heading.textContent = data.isToday ? "今日課程與活動" : `${data.dateText} 課程與活動`;
+
+    const badge = document.getElementById('day-activity-badge');
+    badge.textContent = `${data.courses.length} 堂活動`;
+
+    // Render Smart Departure Overview Card
+    renderUpcomingCard(data.upcoming, data.isToday);
+
+    // Render Timeline Courses
+    renderCourseCards(data.courses);
+  }
+
+  function getDayNameZh(dayKey) {
+    switch(dayKey) {
+      case 'mon': return '週一';
+      case 'tue': return '週二';
+      case 'wed': return '週三';
+      case 'thu': return '週四';
+      case 'fri': return '週五';
+      default: return '';
+    }
+  }
+
+  function getDayDateNum(dayKey) {
+    switch(dayKey) {
+      case 'mon': return '21';
+      case 'tue': return '22';
+      case 'wed': return '23';
+      case 'thu': return '24';
+      case 'fri': return '25';
+      default: return '23';
+    }
+  }
+
+  function renderUpcomingCard(upcoming, isToday) {
+    const container = document.getElementById('smart-departure-container');
+    if (!upcoming) {
+      container.innerHTML = '';
+      return;
+    }
+
+    const itemsHtml = upcoming.items.map(item => `
+      <span class="inline-flex items-center gap-1 bg-surface-container-lowest px-2 py-1 rounded-lg text-on-surface font-label-sm text-label-sm shadow-sm">
+        <span class="material-symbols-outlined text-[12px] text-primary">${item.icon}</span> ${item.name}
+      </span>
+    `).join('');
+
+    container.innerHTML = `
+      <div class="content-fade-in relative bg-gradient-to-br from-surface-container-lowest via-surface-container-lowest to-secondary-container/20 rounded-2xl p-4 shadow-[0_4px_20px_-2px_rgba(72,97,119,0.08)] overflow-hidden">
+        <div class="absolute -right-6 -bottom-6 w-28 h-28 bg-primary-container/30 rounded-full blur-xl pointer-events-none"></div>
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="flex h-2 w-2 relative">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span>
+            </span>
+            <span class="font-label-md text-label-md text-tertiary uppercase tracking-wider font-semibold">${upcoming.status}</span>
+          </div>
+          <div class="inline-flex items-center gap-1 bg-surface-container px-2 py-0.5 rounded-full">
+            <span class="material-symbols-outlined text-[12px] text-primary" style="font-variation-settings: 'FILL' 1;">fmd_good</span>
+            <span class="font-label-sm text-label-sm text-on-surface-variant font-medium">${upcoming.geofence}</span>
+          </div>
+        </div>
+        <!-- Lecture summary -->
+        <div class="mb-3.5">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">${upcoming.title}</h3>
+          <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 flex items-center gap-1.5">
+            <span class="font-semibold text-primary">${upcoming.time}</span>
+            <span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+            <span>${upcoming.location}</span>
+          </p>
+        </div>
+        <!-- Required items dynamic chip row -->
+        <div class="bg-surface-container-low rounded-xl p-3 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px] text-primary">backpack</span>
+              <span class="font-label-md text-label-md text-on-surface font-bold">行前裝備清單 (${upcoming.itemsCount} 件)</span>
+            </div>
+            <span class="font-label-sm text-label-sm text-primary font-bold">${upcoming.syncRate}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-0.5">
+            ${itemsHtml}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderCourseCards(courses) {
+    const listContainer = document.getElementById('course-cards-container');
+    if (!courses || courses.length === 0) {
+      listContainer.innerHTML = `
+        <div class="bg-surface-container-lowest rounded-2xl p-6 text-center text-on-surface-variant shadow-sm">
+          <span class="material-symbols-outlined text-[32px] text-outline mb-1">event_available</span>
+          <p class="font-label-md text-label-md">本日尚無排定課程</p>
+        </div>
+      `;
+      return;
+    }
+
+    const cardsHtml = courses.map((course, idx) => {
+      const itemsTags = course.items.map(it => `
+        <span class="px-2 py-0.5 rounded-full bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-xs">${it}</span>
+      `).join('');
+
+      const geofenceTagHtml = course.geofenceTag ? `
+        <span class="inline-flex items-center gap-1 text-primary font-label-sm text-label-sm bg-primary-container/40 px-2 py-0.5 rounded-full font-semibold">
+          <span class="material-symbols-outlined text-[12px]">location_on</span> ${course.geofenceTag}
+        </span>
+      ` : '';
+
+      const btnClasses = course.alertActive 
+        ? 'w-9 h-9 rounded-full bg-secondary-container/60 text-primary border border-primary/20 shadow-xs hover:bg-secondary-container' 
+        : 'w-9 h-9 rounded-full bg-surface-container-low text-outline/80 border border-outline-variant/30 hover:bg-surface-container hover:text-on-surface-variant';
+
+      const iconName = course.alertActive ? 'notifications_active' : 'notifications_off';
+      const buttonTitle = course.alertActive ? '已開啟提醒 (點擊以暫停)' : '提醒已暫停 (點擊以開啟)';
+
+      return `
+        <div class="content-fade-in relative flex gap-3 z-10" style="animation-delay: ${idx * 0.05}s">
+          <!-- Time Node Indicator -->
+          <div class="flex flex-col items-center pt-3.5">
+            <div class="w-9 h-9 rounded-full ${course.iconBg} flex items-center justify-center shadow-sm ring-4 ring-background">
+              <span class="material-symbols-outlined text-[18px]">${course.icon}</span>
+            </div>
+          </div>
+          <!-- Card Content -->
+          <div class="flex-1 bg-surface-container-lowest rounded-2xl p-4 shadow-sm transition-all hover:shadow-md ${!course.alertActive ? 'opacity-[0.96]' : ''}">
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-label-md text-label-md text-primary font-bold tracking-wide">${course.time}</span>
+                  <span class="${course.tagClass} font-label-sm text-label-sm px-1.5 py-0.2 rounded font-medium">${course.tag}</span>
+                  ${!course.alertActive ? '<span class="inline-flex items-center gap-0.5 bg-surface-container text-on-surface-variant/80 font-label-sm text-[10px] px-1.5 py-0.2 rounded font-medium"><span class="w-1.5 h-1.5 rounded-full bg-outline/60"></span>提醒暫停</span>' : ''}
+                </div>
+                <h4 class="font-headline-sm text-headline-sm text-on-surface font-bold mt-1">${course.title}</h4>
+              </div>
+              <!-- Toggle Reminder Button with Micro-interaction -->
+              <button aria-label="切換課程提醒" class="${btnClasses} flex items-center justify-center transition-all duration-200 active:scale-95 shrink-0" data-course-id="${course.id}" onclick="handleCourseAlertToggle('${course.id}')" title="${buttonTitle}">
+                <span class="material-symbols-outlined text-[18px] transition-transform duration-200">${iconName}</span>
+              </button>
+            </div>
+            <div class="flex items-center justify-between flex-wrap gap-2 mt-2 text-on-surface-variant font-body-sm text-body-sm">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[14px]">school</span> ${course.instructor}
+                </span>
+                <span class="inline-flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[14px]">apartment</span> ${course.location}
+                </span>
+              </div>
+              ${geofenceTagHtml}
+            </div>
+            <!-- Linked items tag list -->
+            <div class="mt-3 pt-3 bg-surface-container-low/60 -mx-4 -mb-4 px-4 pb-3 rounded-b-2xl flex flex-col gap-1.5">
+              <span class="font-label-sm text-label-sm text-on-surface-variant font-medium flex items-center gap-1">
+                <span class="material-symbols-outlined text-[13px] text-tertiary">check_box</span> 連動必備品 (${course.items.length})
+              </span>
+              <div class="flex flex-wrap gap-1.5">
+                ${itemsTags}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    listContainer.innerHTML = cardsHtml;
+  }
+
+  // Toggle Alert State and Show Toast
+  function handleCourseAlertToggle(courseId) {
+    const dayData = scheduleData[currentSelectedDay];
+    if (!dayData) return;
+
+    const course = dayData.courses.find(c => c.id === courseId);
+    if (!course) return;
+
+    course.alertActive = !course.alertActive;
+
+    // Toast message with course clean title
+    const cleanTitle = course.title.split('(')[0].trim();
+    if (course.alertActive) {
+      showToast(`已開啟【${cleanTitle}】出門提醒`, true);
+    } else {
+      showToast(`已暫停【${cleanTitle}】提醒`, false);
+    }
+
+    // Re-render courses list to refresh states and badges smoothly
+    renderCourseCards(dayData.courses);
+  }
+
+  // Interaction Helpers
+  function switchMode(mode) {
+    const btnTimetable = document.getElementById('btn-mode-timetable');
+    const btnCalendar = document.getElementById('btn-mode-calendar');
+    
+    if (mode === 'timetable') {
+      btnTimetable.className = 'px-3.5 py-1.5 rounded-full font-label-md text-label-md transition-all duration-200 bg-surface-container-lowest text-primary shadow-sm';
+      btnCalendar.className = 'px-3.5 py-1.5 rounded-full font-label-md text-label-md transition-all duration-200 text-on-surface-variant hover:text-on-surface';
+    } else {
+      btnCalendar.className = 'px-3.5 py-1.5 rounded-full font-label-md text-label-md transition-all duration-200 bg-surface-container-lowest text-primary shadow-sm';
+      btnTimetable.className = 'px-3.5 py-1.5 rounded-full font-label-md text-label-md transition-all duration-200 text-on-surface-variant hover:text-on-surface';
+    }
+  }
+
+  function shiftWeek(direction) {
+    const weekLabel = document.getElementById('current-week-label');
+    if (direction === -1) {
+      weekLabel.textContent = '上週';
+    } else if (direction === 1) {
+      weekLabel.textContent = '下週';
+    } else {
+      weekLabel.textContent = '本週';
+    }
+  }
+
+  function handleAddEvent() {
+    const currentName = getDayNameZh(currentSelectedDay);
+    const newCourseTitle = prompt(`為「${currentName}」新增課程名稱：`, "行動應用開發實務");
+    if (!newCourseTitle) return;
+
+    const newTime = prompt("請輸入課程時間 (例如 14:00 - 15:30)：", "14:00 - 15:30") || "14:00 - 15:30";
+    const newPlace = prompt("請輸入教室或地點：", "工學院 405 實驗室") || "校園教學大樓";
+
+    const newObj = {
+      id: "c-custom-" + Date.now(),
+      time: newTime,
+      tag: "自訂活動",
+      tagClass: "bg-tertiary-container/40 text-on-tertiary-container",
+      title: newCourseTitle,
+      instructor: "個人排程 / 授課教師",
+      location: newPlace,
+      icon: "event_note",
+      iconBg: "bg-primary text-on-primary",
+      alertActive: true,
+      items: ["專屬教材", "筆電", "記事本"]
+    };
+
+    scheduleData[currentSelectedDay].courses.push(newObj);
+    selectDay(currentSelectedDay);
+    showToast(`已新增【${newCourseTitle}】並開啟提醒`, true);
+  }
+
+  function handleSync(type) {
+    alert(`成功啟動連線：已同步 ${type}！相關攜帶清單已更新。`);
+  }
+
+  function toggleFilterModal() {
+    alert("篩選視圖：可按「必修」、「選修」、「運動活動」進行過濾。目前顯示全部排程。");
+  }
+
+  // Initialize Page with Wednesday
+  document.addEventListener('DOMContentLoaded', () => {
+    selectDay('wed');
+  });
+</script></body></html>
